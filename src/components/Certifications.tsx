@@ -99,6 +99,14 @@ const workshops = [
 
 
 
+const getFileUrl = (filePath: string) => {
+  if (filePath.startsWith('http://') || filePath.startsWith('https://')) {
+    return filePath;
+  }
+  const cleanPath = filePath.startsWith('/') ? filePath.slice(1) : filePath;
+  return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
+
 /* ─────────────── PDF Modal ─────────────── */
 interface ModalProps {
   file: string;
@@ -120,7 +128,7 @@ const PdfModal: React.FC<ModalProps> = ({ file, title, onClose }) => (
         <h3 className="text-lg font-semibold text-white truncate pr-4">{title}</h3>
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={file}
+            href={getFileUrl(file)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 px-3 py-1.5 text-sm bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg border border-cyan-500/30 transition-colors"
@@ -138,7 +146,7 @@ const PdfModal: React.FC<ModalProps> = ({ file, title, onClose }) => (
       </div>
       {/* PDF viewer */}
       <iframe
-        src={file + '#toolbar=1&view=FitH'}
+        src={getFileUrl(file) + '#toolbar=1&view=FitH'}
         className="w-full"
         style={{ height: '75vh' }}
         title={title}
@@ -158,7 +166,7 @@ const CertCard: React.FC<CertCardProps> = ({ cert, onView }) => (
     {/* PDF Thumbnail */}
     <div className="relative w-full bg-gray-950" style={{ height: '200px' }}>
       <iframe
-        src={cert.file + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH'}
+        src={getFileUrl(cert.file) + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH'}
         className="w-full h-full pointer-events-none"
         title={cert.title + ' preview'}
         loading="lazy"
@@ -238,7 +246,7 @@ const WorkshopCard: React.FC<WorkshopCardProps> = ({ workshop, onView }) => (
     {/* PDF Thumbnail */}
     <div className="relative w-full bg-gray-950" style={{ height: '200px' }}>
       <iframe
-        src={workshop.file + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH'}
+        src={getFileUrl(workshop.file) + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH'}
         className="w-full h-full pointer-events-none"
         title={workshop.title + ' preview'}
         loading="lazy"

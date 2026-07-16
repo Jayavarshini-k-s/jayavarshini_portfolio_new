@@ -35,7 +35,10 @@ const Hero: React.FC = () => {
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Animated Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-purple-900/20">
-        <div className="absolute inset-0 bg-[url('/bg-pattern.svg')] opacity-20"></div>
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}bg-pattern.svg)` }}
+        ></div>
       </div>
 
       {/* Floating Particles */}

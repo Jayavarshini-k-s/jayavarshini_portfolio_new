@@ -28,7 +28,9 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
 
   const handleResumeDownload = () => {
     const link = document.createElement('a');
-    link.href = '/resume.pdf';
+    const basePath = import.meta.env.BASE_URL;
+    const cleanPath = basePath.endsWith('/') ? basePath : basePath + '/';
+    link.href = `${cleanPath}resume.pdf`;
     link.download = 'Jayavarshini_KS_Resume.pdf';
     document.body.appendChild(link);
     link.click();
