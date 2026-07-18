@@ -10,26 +10,6 @@ import {
 } from 'lucide-react';
 
 const Skills: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) {
-      observer.observe(skillsSection);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   const skillCategories = [
     {
       title: 'Programming Languages',
@@ -102,11 +82,11 @@ const Skills: React.FC = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-gray-800">
+    <section id="skills" className="py-20 bg-transparent">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Technical Skills
+        <div className="reveal text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            Technical <span className="text-outline">Skills</span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Proficiency across cutting-edge technologies and emerging domains
@@ -118,7 +98,7 @@ const Skills: React.FC = () => {
           {skillCategories.map((category, categoryIndex) => (
             <div
               key={categoryIndex}
-              className="group bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 border border-gray-700 hover:border-cyan-400/50 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/10"
+              className="reveal delay-100 group bg-white/5 backdrop-blur-md rounded-3xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/20"
             >
               {/* Header */}
               <div className="flex flex-col items-center text-center mb-8">
@@ -156,12 +136,12 @@ const Skills: React.FC = () => {
         </div>
 
         {/* Additional Technologies Section */}
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-r from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-3xl p-8 border border-gray-700">
-            <h3 className="text-3xl font-bold text-center mb-8">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-                Additional Technologies
-              </span>
+        <div className="reveal delay-200 max-w-6xl mx-auto">
+          <div className="bg-white/5 backdrop-blur-md rounded-3xl p-8 border border-white/10 shadow-xl">
+            <h3 className="text-3xl font-black text-center mb-8">
+              <span className="text-outline">
+                Additional
+              </span> Technologies
             </h3>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -206,8 +186,8 @@ const Skills: React.FC = () => {
         </div>
 
         {/* Skills Summary */}
-        <div className="mt-16 text-center">
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-3xl p-8 border border-cyan-400/20">
+        <div className="reveal delay-300 mt-16 text-center">
+          <div className="max-w-4xl mx-auto bg-gradient-to-r from-cyan-500/10 to-purple-500/10 backdrop-blur-md rounded-3xl p-8 border border-cyan-400/20 shadow-xl">
             <h4 className="text-2xl font-bold text-cyan-400 mb-4">Expertise Summary</h4>
             <p className="text-gray-300 leading-relaxed">
               With a strong foundation in quantum computing, cybersecurity, and emerging technologies, 

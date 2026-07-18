@@ -8,9 +8,14 @@ import Services from './components/Services';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CustomCursor from './components/CustomCursor';
+import MeshGradient from './components/MeshGradient';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
+  
+  useScrollReveal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,7 +39,9 @@ function App() {
   }, []);
 
   return (
-    <div className="bg-gray-900 text-white min-h-screen">
+    <div className="bg-transparent text-foreground min-h-screen relative z-0">
+      <CustomCursor />
+      <MeshGradient />
       <Header activeSection={activeSection} />
       <Hero />
       <About />

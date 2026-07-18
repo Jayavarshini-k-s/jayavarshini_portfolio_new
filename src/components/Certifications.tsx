@@ -162,7 +162,7 @@ interface CertCardProps {
 }
 
 const CertCard: React.FC<CertCardProps> = ({ cert, onView }) => (
-  <div className="group bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-700 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-[1.02] overflow-hidden flex flex-col">
+  <div className="reveal group bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-[1.02] overflow-hidden flex flex-col shadow-xl">
     {/* PDF Thumbnail */}
     <div className="relative w-full bg-gray-950" style={{ height: '200px' }}>
       <iframe
@@ -242,7 +242,7 @@ interface WorkshopCardProps {
 }
 
 const WorkshopCard: React.FC<WorkshopCardProps> = ({ workshop, onView }) => (
-  <div className="group bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-700 hover:border-teal-400/50 transition-all duration-300 transform hover:scale-[1.02] overflow-hidden flex flex-col">
+  <div className="reveal group bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:border-teal-400/50 transition-all duration-300 transform hover:scale-[1.02] overflow-hidden flex flex-col shadow-xl">
     {/* PDF Thumbnail */}
     <div className="relative w-full bg-gray-950" style={{ height: '200px' }}>
       <iframe
@@ -315,12 +315,12 @@ const Certifications: React.FC = () => {
   return (
     <>
       {/* ── Certifications Section ── */}
-      <section id="certifications" className="py-20 bg-gray-900">
+      <section id="certifications" className="py-20 bg-transparent">
         <div className="container mx-auto px-4">
           {/* Heading */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-              Certifications &amp; Credentials
+          <div className="reveal text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+              Certifications &amp; <span className="text-outline">Credentials</span>
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
               Professional certifications validating expertise in emerging technologies and cybersecurity
@@ -335,8 +335,8 @@ const Certifications: React.FC = () => {
           </div>
 
           {/* Call to Action */}
-          <div className="text-center mt-8">
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 max-w-2xl mx-auto">
+          <div className="reveal mt-8 text-center">
+            <div className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 max-w-2xl mx-auto shadow-xl">
               <h3 className="text-2xl font-bold text-white mb-4">Continuous Learning</h3>
               <p className="text-gray-300 mb-6">
                 I'm constantly expanding my knowledge and earning new certifications in emerging
@@ -365,12 +365,12 @@ const Certifications: React.FC = () => {
       </section>
 
       {/* ── Workshops Section ── */}
-      <section id="workshops" className="py-20 bg-gray-950">
+      <section id="workshops" className="py-20 bg-transparent">
         <div className="container mx-auto px-4">
           {/* Heading */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-teal-400 to-green-500 bg-clip-text text-transparent">
-              Workshops &amp; Events
+          <div className="reveal text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+              Workshops &amp; <span className="text-outline">Events</span>
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
               Hands-on workshops and collaborative learning experiences that broaden my technical and interdisciplinary knowledge

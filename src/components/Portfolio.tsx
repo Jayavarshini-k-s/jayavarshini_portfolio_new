@@ -164,11 +164,11 @@ const Portfolio: React.FC = () => {
     : projects.filter(project => project.category === activeCategory);
 
   return (
-    <section id="portfolio" className="py-20 bg-gray-800">
+    <section id="portfolio" className="py-20 bg-transparent">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Projects
+        <div className="reveal text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            My <span className="text-outline">Projects</span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Innovative projects showcasing expertise in emerging technologies
@@ -176,7 +176,7 @@ const Portfolio: React.FC = () => {
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="reveal delay-100 flex flex-wrap justify-center gap-4 mb-12">
           {categories.map((category) => (
             <button
               key={category}
@@ -196,7 +196,7 @@ const Portfolio: React.FC = () => {
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="group bg-gray-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-700 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-105"
+              className="reveal delay-200 group bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-105 shadow-xl"
             >
               <div className="relative overflow-hidden">
                 <img

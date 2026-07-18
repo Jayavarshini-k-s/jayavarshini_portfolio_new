@@ -3,11 +3,11 @@ import { GraduationCap, User, Target } from 'lucide-react';
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="py-20 bg-gray-900">
+    <section id="about" className="py-20 bg-transparent">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            About Me
+        <div className="reveal text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            <span className="text-outline">About</span> Me
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             A passionate Computer Science student exploring the frontiers of quantum computing and cybersecurity
@@ -17,7 +17,7 @@ const About: React.FC = () => {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           {/* Profile Content */}
           <div className="space-y-8">
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+            <div className="reveal bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 shadow-xl">
               <div className="flex items-center gap-4 mb-6">
                 <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl">
                   <User size={24} className="text-white" />
@@ -32,7 +32,7 @@ const About: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+            <div className="reveal delay-100 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 shadow-xl">
               <div className="flex items-center gap-4 mb-6">
                 <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl">
                   <GraduationCap size={24} className="text-white" />
@@ -113,7 +113,7 @@ const About: React.FC = () => {
 
           {/* Key Attributes */}
           <div className="space-y-6">
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+            <div className="reveal delay-200 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 shadow-xl">
               <div className="flex items-center gap-4 mb-6">
                 <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl">
                   <Target size={24} className="text-white" />
@@ -140,7 +140,7 @@ const About: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-2xl p-8 border border-cyan-400/20">
+            <div className="reveal delay-300 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 backdrop-blur-md rounded-2xl p-8 border border-cyan-400/20 shadow-xl">
               <h4 className="text-xl font-bold text-cyan-400 mb-4">Technical Interests</h4>
               <div className="flex flex-wrap gap-2">
                 {[
@@ -161,7 +161,7 @@ const About: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl p-8 border border-purple-400/20">
+            <div className="reveal delay-300 bg-gradient-to-r from-purple-500/10 to-pink-500/10 backdrop-blur-md rounded-2xl p-8 border border-purple-400/20 shadow-xl">
               <h4 className="text-xl font-bold text-purple-400 mb-4">Volunteering &amp; Leadership</h4>
               <div className="space-y-4">
                 <div>

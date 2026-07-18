@@ -47,11 +47,11 @@ const Services: React.FC = () => {
   ];
 
   return (
-    <section id="services" className="py-20 bg-gray-900">
+    <section id="services" className="py-20 bg-transparent">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Experience
+        <div className="reveal text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            My <span className="text-outline">Experience</span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Professional work experience, research internships, and hackathon achievements
@@ -62,7 +62,8 @@ const Services: React.FC = () => {
           {experiences.map((exp, index) => (
             <div
               key={index}
-              className="group bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-105 flex flex-col"
+              className="reveal group bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-105 flex flex-col"
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div className="mb-6 flex-1">
                 <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-r ${exp.gradient} text-white mb-4`}>

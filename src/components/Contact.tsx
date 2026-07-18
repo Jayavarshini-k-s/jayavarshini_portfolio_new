@@ -45,11 +45,11 @@ const Contact: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-gray-900">
+    <section id="contact" className="py-20 bg-transparent">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Get In Touch
+        <div className="reveal text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
+            Get In <span className="text-outline">Touch</span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Ready to collaborate on quantum computing, cybersecurity, or VR projects? Let's connect!
@@ -59,7 +59,7 @@ const Contact: React.FC = () => {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12">
           {/* Contact Information */}
           <div className="lg:col-span-5 max-w-4xl mx-auto space-y-8">
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
+            <div className="reveal delay-100 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-xl">
               <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
@@ -81,7 +81,7 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Social Links */}
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
+            <div className="reveal delay-200 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-xl">
               <h3 className="text-2xl font-bold text-white mb-6">Connect With Me</h3>
               <div className="flex gap-4">
                 {socialLinks.map((social, index) => (
@@ -97,7 +97,7 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Availability */}
-            <div className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-2xl p-8 border border-cyan-400/20">
+            <div className="reveal delay-300 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 backdrop-blur-md rounded-2xl p-8 border border-cyan-400/20 shadow-xl">
               <h3 className="text-xl font-bold text-cyan-400 mb-4">Available For</h3>
               <div className="space-y-3">
                 {[
