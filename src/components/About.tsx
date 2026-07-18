@@ -44,31 +44,10 @@ const About: React.FC = () => {
                   <div>
                     <h4 className="text-xl font-semibold text-cyan-400">B.E. Computer Science and Engineering</h4>
                     <p className="text-gray-400">Sri Sivasubramaniya Nadar College of Engineering</p>
-                    <p className="text-purple-400 font-medium mt-1">CGPA: 8.274/10</p>
+                    <p className="text-purple-400 font-medium mt-1">CGPA: 8.299/10</p>
                   </div>
                   <div className="text-purple-400 font-medium">
                      2027
-                  </div>
-                </div>
-                 <div className="mt-8">
-                  <h5 className="text-lg font-semibold text-cyan-400 mb-3">Highlights</h5>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Active participation in technical symposiums and coding competitions</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Top 10% in Data Structures</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Excellence in Quantum Computing</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Research Paper Publications</span>
-                    </div>
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-t border-gray-600 pt-4">
@@ -83,30 +62,6 @@ const About: React.FC = () => {
                     2023
                   </div>
                 </div>
-                
-                <div className="mt-6">
-                  <h5 className="text-lg font-semibold text-cyan-400 mb-3">Highlights</h5>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Consistent academic excellence across all subjects</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Strong foundation in Mathematics and Sciences</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Active participation in science exhibitions</span>
-                    </div>
-                    <div className="flex items-center gap-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                      <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">Leadership roles in academic committees</span>
-                    </div>
-                  </div>
-                </div>
-                
-               
               </div>
             </div>
           </div>
