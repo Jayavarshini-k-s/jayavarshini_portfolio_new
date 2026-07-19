@@ -154,6 +154,25 @@ const Portfolio: React.FC = () => {
       github: 'https://github.com/Jayavarshini-k-s/Hospital_Management_System',
       date: 'April 2025'
     },
+    {
+      id: 9,
+      title: 'VAPT Automation & Orchestration Framework',
+      category: 'AI & Security',
+      description: 'A Linux-first, offline Vulnerability Assessment and Penetration Testing (VAPT) framework designed for real-world security analysts.',
+      longDescription: 'A Linux-first, offline Vulnerability Assessment and Penetration Testing (VAPT) framework designed for real-world security analysts. It consolidates multiple scanning methodologies into a single, modular, plugin-based platform. Built to automate the workflow of a security analyst with a privacy-guaranteed local SQLite database and a premium local dashboard with real-time SSE progress tracking. Features offline CVE correlation using NVD datasets and an automated injection engine using sqlmap.',
+      technologies: ['Python', 'FastAPI', 'SQLite', 'sqlmap'],
+      image: 'https://images.pexels.com/photos/5474295/pexels-photo-5474295.jpeg?auto=compress&cs=tinysrgb&w=800',
+      features: [
+        'Offline First Architecture',
+        'Reconnaissance & Fingerprinting',
+        'Offline Vulnerability Correlation',
+        'Automated Injection Engine',
+        'Local Dashboard with Real-time Tracking',
+      ],
+      challenges: 'Designing a completely offline VAPT tool that provides automated vulnerability correlations without relying on external cloud APIs, while offering a modern real-time tracking dashboard.',
+      github: 'https://github.com/Jayavarshini-k-s/vapt-scanner',
+      date: 'July 2026'
+    },
   ];
 
   const categories = ['All', 'Quantum Computing', 'AI & Security', 'Virtual Reality', 'Web Development', 'Mobile Development', 'Desktop Application'];
