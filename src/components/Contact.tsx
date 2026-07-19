@@ -10,12 +10,6 @@ const Contact: React.FC = () => {
       link: 'mailto:jayavarshiniks1@gmail.com',
     },
     {
-      icon: <Phone size={20} />,
-      title: 'Phone',
-      value: '+91 7904961711',
-      link: 'tel:+917904961711',
-    },
-    {
       icon: <MapPin size={20} />,
       title: 'Location',
       value: 'Chennai, Tamil Nadu, India',

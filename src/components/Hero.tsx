@@ -106,13 +106,6 @@ const Hero: React.FC = () => {
               <span className="hidden sm:inline">Email</span>
             </a>
             <a
-              href="tel:+917904961711"
-              className="flex items-center gap-2 px-6 py-3 bg-white/5 backdrop-blur-md hover:bg-white/10 border border-white/10 hover:border-cyan-400 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl font-medium"
-            >
-              <Phone size={20} />
-              <span className="hidden sm:inline">Call</span>
-            </a>
-            <a
               href="https://www.linkedin.com/in/jayavarshini-k-s/"
               target="_blank"
               rel="noopener noreferrer"
