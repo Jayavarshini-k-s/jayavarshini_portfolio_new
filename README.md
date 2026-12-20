@@ -10,6 +10,8 @@
 
 **Quantum Computing · Cybersecurity · Cryptanalysis · Virtual Reality · Full-Stack Engineering**
 
+### Live Website: [https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/](https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/)
+
 [![Live Site](https://img.shields.io/badge/Live%20Portfolio-GitHub%20Pages-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white)](https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/)
 [![React](https://img.shields.io/badge/React-18.3-61dafb?style=for-the-badge&logo=react&logoColor=0b0618)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -203,12 +205,16 @@ npm run lint      # Run ESLint across the codebase
 
 ## Deployment
 
+**Live Website:** [https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/](https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/)
+
 Every push to `main` automatically triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), which:
 
 1. Sets up **Node.js 24** with the latest GitHub Actions (`checkout@v7`, `setup-node@v7`, `configure-pages@v5`).
 2. Installs dependencies cleanly using `npm ci` (when `package-lock.json` is present) or `npm install` (with `bun.lock`).
 3. Builds the Vite bundle with `--base=/${{ github.event.repository.name }}/` so all images, styles, and PDF certificates resolve properly under GitHub Pages.
 4. Publishes `./dist` to **GitHub Pages**.
+
+> **Note:** In your GitHub repository, make sure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
 
 ---
 
@@ -219,6 +225,8 @@ Every push to `main` automatically triggers [`.github/workflows/deploy.yml`](./.
 [![Email](https://img.shields.io/badge/Email-jayavarshiniks1%40gmail.com-38bdf8?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jayavarshiniks1@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-jayavarshini--k--s-c084fc?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jayavarshini-k-s/)
 [![GitHub](https://img.shields.io/badge/GitHub-Jayavarshini--k--s-f472b6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Jayavarshini-k-s)
+
+**Visit the live portfolio:** [https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/](https://jayavarshini-k-s.github.io/jayavarshini_portfolio_new/)
 
 <br />
 

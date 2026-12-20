@@ -7,7 +7,7 @@ const experiences = [
   {
     index: '01',
     icon: <Building size={24} />,
-    title: 'Software Developer and Cybersecurity',
+    title: 'Software Developer & Cybersecurity Engineer',
     company: 'SONA BLW Precision Forgings Limited',
     date: '05/2026 – 06/2026',
     location: 'Tamil Nadu, India',
