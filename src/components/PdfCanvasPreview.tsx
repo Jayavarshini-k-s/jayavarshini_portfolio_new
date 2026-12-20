@@ -42,6 +42,8 @@ const PdfCanvasPreview: React.FC<PdfCanvasPreviewProps> = ({
 
         const canvas = canvasRef.current;
         if (!canvas) return;
+        const canvasContext = canvas.getContext('2d');
+        if (!canvasContext) return;
 
         const baseViewport = page.getViewport({ scale: 1 });
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -52,7 +54,7 @@ const PdfCanvasPreview: React.FC<PdfCanvasPreviewProps> = ({
         canvas.height = Math.floor(viewport.height);
 
         const task = page.render({
-          canvas,
+          canvasContext,
           viewport,
         });
         renderTask = task;
@@ -63,7 +65,9 @@ const PdfCanvasPreview: React.FC<PdfCanvasPreviewProps> = ({
         }
       } catch (err) {
         if (!cancelled) {
-          console.error('Failed to render certificate preview:', err);
+          const name = err instanceof Error ? err.name : '';
+          if (name === 'RenderingCancelledException') return;
+          console.error('Failed to render certificate preview:', src, err);
           setStatus('error');
         }
       }

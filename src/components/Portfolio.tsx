@@ -50,7 +50,7 @@ const projects: Project[] = [
     ],
     challenges:
       'Implemented scroll-linked animations using React hooks and Canvas API, connecting scroll position smoothly to animation frames and optimizing with static generation.',
-    liveUrl: 'http://jayavarshini-k-s.github.io/CoolDrinks_AI_website/',
+    liveUrl: 'https://jayavarshini-k-s.github.io/CoolDrinks_AI_website/',
     github: 'https://github.com/Jayavarshini-k-s/CoolDrinks_AI_website',
     date: '2024',
   },
