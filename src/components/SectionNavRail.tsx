@@ -12,7 +12,8 @@ const waypoints = [
   { id: 'skills', label: 'Skills' },
   { id: 'services', label: 'Experience' },
   { id: 'portfolio', label: 'Projects' },
-  { id: 'certifications', label: 'Credentials' },
+  { id: 'certifications', label: 'Certification' },
+  { id: 'arcade', label: 'Mini-Game' },
   { id: 'contact', label: 'Contact' },
 ];
 

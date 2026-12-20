@@ -12,7 +12,7 @@ const navItems = [
   { id: 'skills', label: 'Skills' },
   { id: 'services', label: 'Experience' },
   { id: 'portfolio', label: 'Projects' },
-  { id: 'certifications', label: 'Credentials' },
+  { id: 'certifications', label: 'Certification' },
 ];
 
 const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => {

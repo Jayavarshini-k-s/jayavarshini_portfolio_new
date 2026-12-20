@@ -117,10 +117,10 @@ const Certifications: React.FC = () => {
     <section id="certifications" className="relative py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <SectionHeading
-          kicker="Credentials"
+          kicker="Certification"
           lead="Certifications &"
           outline="Workshops"
-          caption="Verified credentials across quantum computing, cybersecurity, blockchain, and interdisciplinary engineering."
+          caption="Verified certifications across quantum computing, cybersecurity, blockchain, and interdisciplinary engineering."
         />
 
         {/* Certifications Grid with live PDF canvas previews */}
@@ -247,7 +247,7 @@ const Certifications: React.FC = () => {
             className="inline-flex items-center gap-2 px-6 py-3 font-display text-sm font-semibold tracking-wide text-slate-100 bg-white/5 hover:bg-sky-300 hover:text-slate-950 border border-purple-300/30 hover:border-sky-300 rounded-md transition-all duration-200 whitespace-nowrap"
           >
             <Linkedin size={16} />
-            <span>More credentials on LinkedIn</span>
+            <span>More certifications on LinkedIn</span>
           </a>
         </motion.div>
       </div>

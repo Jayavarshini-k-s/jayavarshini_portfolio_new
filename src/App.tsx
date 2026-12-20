@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import MeshGradient from './components/MeshGradient';
 import FloatingSpaceScene from './components/FloatingSpaceScene';
+import UfoGameSection from './components/UfoGameSection';
 import SectionNavRail from './components/SectionNavRail';
 import WarpOverlay from './components/WarpOverlay';
 import SpaceshipTransition from './components/SpaceshipTransition';
@@ -69,7 +70,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const sections = ['home', 'about', 'skills', 'services', 'portfolio', 'certifications', 'contact'];
+    const sections = ['home', 'about', 'skills', 'services', 'portfolio', 'certifications', 'arcade', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight * 0.3;
@@ -108,6 +109,7 @@ function App() {
           <Services />
           <Portfolio />
           <Certifications />
+          <UfoGameSection />
           <Contact />
         </main>
 

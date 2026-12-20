@@ -58,7 +58,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { label: 'Skills', id: 'skills' },
                 { label: 'Experience', id: 'services' },
                 { label: 'Projects', id: 'portfolio' },
-                { label: 'Credentials', id: 'certifications' },
+                { label: 'Certification', id: 'certifications' },
               ].map((link) => (
                 <li key={link.id}>
                   <button
