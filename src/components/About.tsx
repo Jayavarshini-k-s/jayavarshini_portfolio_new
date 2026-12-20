@@ -1,135 +1,191 @@
 import React from 'react';
-import { GraduationCap, User, Target } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import FocusFrame from './FocusFrame';
+import SectionHeading from './SectionHeading';
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="py-20 bg-transparent">
-      <div className="container mx-auto px-4">
-        <div className="reveal text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
-            <span className="text-outline">About</span> Me
-          </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            A passionate Computer Science student exploring the frontiers of quantum computing and cybersecurity
-          </p>
-        </div>
+    <section id="about" className="relative py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <SectionHeading
+          kicker="Profile"
+          lead="About"
+          outline="Me"
+          caption="Computer Science Engineering student exploring quantum algorithms, cybersecurity, and immersive virtual reality."
+        />
 
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          {/* Profile Content */}
-          <div className="space-y-8">
-            <div className="reveal bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 shadow-xl">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl">
-                  <User size={24} className="text-white" />
+        {/* Balanced profile introduction row with portrait + bio */}
+        <div className="grid lg:grid-cols-12 gap-8 items-stretch mb-8">
+          <FocusFrame accent="cyan" className="lg:col-span-5 p-8" delay={0.05}>
+            <div className="h-full flex flex-col items-center justify-center text-center">
+              <div className="relative w-36 h-36 mx-auto mb-6 shrink-0">
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                  className="absolute -inset-2 rounded-full border border-dashed border-sky-300/45"
+                />
+                <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-purple-300/40 bg-[#150c2e] flex items-center justify-center">
+                  <img
+                    src="https://avatars.githubusercontent.com/u/183574076?s=400&u=a3550a7b6137d2b1a7d963bc302c3c9ecce4e5c2&v=4"
+                    alt="Jayavarshini K.S."
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
-                <h3 className="text-2xl font-bold text-white">Personal Bio</h3>
               </div>
-              <p className="text-gray-300 leading-relaxed">
-                I am a critical thinker and problem solver who remains calm and composed under pressure. 
-                My creative approach to challenges, combined with adaptability and unwavering commitment 
-                to high-quality work, drives me to explore cutting-edge technologies like quantum computing, 
-                cybersecurity, and immersive virtual reality experiences.
+
+              <h3 className="font-display text-2xl font-bold text-white mb-1">
+                Jayavarshini K.S.
+              </h3>
+              <p className="text-sm text-sky-300/90 mb-5">
+                Chennai, Tamil Nadu · B.E. CSE (2027)
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="mailto:jayavarshiniks1@gmail.com"
+                  aria-label="Email Jayavarshini"
+                  className="p-2.5 rounded-lg bg-white/5 hover:bg-sky-400/15 border border-purple-300/20 hover:border-sky-300/60 text-slate-200 hover:text-sky-300 transition-colors"
+                >
+                  <Mail size={18} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/jayavarshini-k-s/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="p-2.5 rounded-lg bg-white/5 hover:bg-sky-400/15 border border-purple-300/20 hover:border-sky-300/60 text-slate-200 hover:text-sky-300 transition-colors"
+                >
+                  <Linkedin size={18} />
+                </a>
+                <a
+                  href="https://github.com/Jayavarshini-k-s"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="p-2.5 rounded-lg bg-white/5 hover:bg-sky-400/15 border border-purple-300/20 hover:border-sky-300/60 text-slate-200 hover:text-sky-300 transition-colors"
+                >
+                  <Github size={18} />
+                </a>
+              </div>
+            </div>
+          </FocusFrame>
+
+          <FocusFrame accent="violet" className="lg:col-span-7 p-8 justify-between" delay={0.12}>
+            <div>
+              <h3 className="font-display text-2xl font-bold text-white mb-4">
+                Personal Bio
+              </h3>
+              <p className="text-slate-300 leading-relaxed mb-6">
+                I am a critical thinker and problem solver who remains calm and composed under pressure.
+                My creative approach to challenges, combined with adaptability and commitment to
+                high-quality engineering, drives me to explore quantum computing, cybersecurity, and
+                immersive virtual reality experiences.
               </p>
             </div>
 
-            <div className="reveal delay-100 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 shadow-xl">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl">
-                  <GraduationCap size={24} className="text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-white">Education</h3>
-              </div>
-              <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h4 className="text-xl font-semibold text-cyan-400">B.E. Computer Science and Engineering</h4>
-                    <p className="text-gray-400">Sri Sivasubramaniya Nadar College of Engineering</p>
-                    <p className="text-purple-400 font-medium mt-1">CGPA: 8.299/10</p>
-                  </div>
-                  <div className="text-purple-400 font-medium">
-                     2027
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-t border-gray-600 pt-4">
-                  <div>
-                    <h4 className="text-xl font-semibold text-cyan-400">12th Grade - Science Stream</h4>
-                    <p className="text-gray-400">Mount Saint Joseph Matriculation Higher Secondary School</p>
-                    <p className="text-gray-400 text-sm">Tiruvannamalai, Tamil Nadu</p>
-                    <p className="text-purple-400 font-medium mt-1">Grade: 92.5%</p>
-                    <p className="text-gray-500 text-sm mt-1">Subjects: Mathematics, Physics, Chemistry, Biology</p>
-                  </div>
-                  <div className="text-purple-400 font-medium">
-                    2023
-                  </div>
-                </div>
-              </div>
+            <div className="border-t border-purple-300/15 pt-6">
+              <p className="text-xs font-mono tracking-[0.16em] uppercase text-sky-300/85 mb-3">
+                Core Interests
+              </p>
+              <p className="text-sm md:text-base text-slate-200 leading-relaxed">
+                Quantum Computing <span className="text-purple-300/60 mx-1.5">·</span>
+                Cryptanalysis <span className="text-purple-300/60 mx-1.5">·</span>
+                Cybersecurity <span className="text-purple-300/60 mx-1.5">·</span>
+                Virtual Reality <span className="text-purple-300/60 mx-1.5">·</span>
+                Blockchain <span className="text-purple-300/60 mx-1.5">·</span>
+                Ethical Hacking
+              </p>
             </div>
-          </div>
+          </FocusFrame>
+        </div>
 
-          {/* Key Attributes */}
-          <div className="space-y-6">
-            <div className="reveal delay-200 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 shadow-xl">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-xl">
-                  <Target size={24} className="text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-white">Key Attributes</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  'Critical Thinker',
-                  'Problem Solver',
-                  'Calm & Composed',
-                  'Creative',
-                  'Adaptable',
-                  'Quality-Focused'
-                ].map((attribute, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-2 p-3 bg-gray-700/50 rounded-lg border border-gray-600 hover:border-cyan-400/50 transition-all duration-300"
-                  >
-                    <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-                    <span className="text-gray-300">{attribute}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="reveal delay-300 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 backdrop-blur-md rounded-2xl p-8 border border-cyan-400/20 shadow-xl">
-              <h4 className="text-xl font-bold text-cyan-400 mb-4">Technical Interests</h4>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  'Quantum Computing',
-                  'Cryptoanalysis',
-                  'Cybersecurity',
-                  'Virtual Reality',
-                  'Blockchain',
-                  'Ethical Hacking'
-                ].map((interest, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 bg-cyan-400/20 text-cyan-300 rounded-full text-sm border border-cyan-400/30 hover:bg-cyan-400/30 transition-all duration-300"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="reveal delay-300 bg-gradient-to-r from-purple-500/10 to-pink-500/10 backdrop-blur-md rounded-2xl p-8 border border-purple-400/20 shadow-xl">
-              <h4 className="text-xl font-bold text-purple-400 mb-4">Volunteering &amp; Leadership</h4>
-              <div className="space-y-4">
+        {/* Second row: Education, Key Attributes & Leadership */}
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+          <FocusFrame accent="cyan" className="p-8" delay={0.1}>
+            <h3 className="font-display text-2xl font-bold text-white mb-6">
+              Education
+            </h3>
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                 <div>
-                  <h5 className="font-semibold text-gray-200">Placement and Training Coordinator</h5>
-                  <p className="text-sm text-gray-400">SSN CSE-2027 • Coordinated placement and training activities for students.</p>
+                  <h4 className="font-display text-lg font-semibold text-sky-300">
+                    B.E. Computer Science and Engineering
+                  </h4>
+                  <p className="text-slate-300 text-sm mt-1">
+                    Sri Sivasubramaniya Nadar College of Engineering
+                  </p>
+                  <p className="font-mono text-xs text-purple-300 mt-1.5 tabular-nums">
+                    CGPA 8.299 / 10
+                  </p>
                 </div>
+                <span className="font-mono text-sm text-purple-200/90 tabular-nums shrink-0">
+                  2023 – 2027
+                </span>
+              </div>
+
+              <div className="border-t border-purple-300/15 pt-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                 <div>
-                  <h5 className="font-semibold text-gray-200">Volunteer, National Service Scheme (NSS)</h5>
-                  <p className="text-sm text-gray-400">SSN CSE-2027 • Completed 100+ hours of community service through NSS activities.</p>
+                  <h4 className="font-display text-lg font-semibold text-sky-300">
+                    12th Grade · Science Stream
+                  </h4>
+                  <p className="text-slate-300 text-sm mt-1">
+                    Mount Saint Joseph Matriculation Higher Secondary School, Tiruvannamalai
+                  </p>
+                  <p className="font-mono text-xs text-purple-300 mt-1.5 tabular-nums">
+                    Score 92.5%
+                  </p>
+                  <p className="text-slate-400 text-xs mt-1">
+                    Mathematics · Physics · Chemistry · Biology
+                  </p>
                 </div>
+                <span className="font-mono text-sm text-purple-200/90 tabular-nums shrink-0">
+                  2023
+                </span>
               </div>
             </div>
-          </div>
+          </FocusFrame>
+
+          <FocusFrame accent="rose" className="p-8" delay={0.18}>
+            <h3 className="font-display text-2xl font-bold text-white mb-6">
+              Leadership &amp; Attributes
+            </h3>
+
+            <div className="space-y-5 mb-7">
+              <div>
+                <h4 className="font-display text-lg font-semibold text-sky-300">
+                  Placement and Training Coordinator
+                </h4>
+                <p className="text-slate-300 text-sm mt-1">
+                  SSN CSE-2027 · Coordinated placement drives and training workshops for students.
+                </p>
+              </div>
+              <div className="border-t border-purple-300/15 pt-5">
+                <h4 className="font-display text-lg font-semibold text-sky-300">
+                  Volunteer, National Service Scheme (NSS)
+                </h4>
+                <p className="text-slate-300 text-sm mt-1">
+                  SSN CSE-2027 · Completed 100+ hours of community service through NSS initiatives.
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t border-purple-300/15 pt-5">
+              <p className="text-xs font-mono tracking-[0.16em] uppercase text-purple-300/85 mb-2.5">
+                Working Style
+              </p>
+              <p className="text-sm text-slate-300">
+                Critical Thinker <span className="text-sky-300/50 mx-1">·</span>
+                Problem Solver <span className="text-sky-300/50 mx-1">·</span>
+                Calm &amp; Composed <span className="text-sky-300/50 mx-1">·</span>
+                Creative <span className="text-sky-300/50 mx-1">·</span>
+                Adaptable <span className="text-sky-300/50 mx-1">·</span>
+                Quality-Focused
+              </p>
+            </div>
+          </FocusFrame>
         </div>
       </div>
     </section>

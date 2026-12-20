@@ -1,111 +1,106 @@
 import React from 'react';
-import { Heart, Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 
-const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+interface FooterProps {
+  onNavigate: (id: string) => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const scrollToTop = () => onNavigate('home');
 
   return (
-    <footer className="bg-white/5 backdrop-blur-md border-t border-white/10">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-4 gap-8">
-          {/* Brand */}
+    <footer className="relative border-t border-purple-300/15 bg-[#090516]/85 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 py-12">
+        <div className="grid md:grid-cols-4 gap-8 pb-10 border-b border-purple-300/12">
           <div className="md:col-span-2">
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-4">
+            <h3 className="font-display text-xl font-bold text-white mb-3">
               Jayavarshini K.S.
             </h3>
-            <p className="text-gray-400 mb-6 max-w-md">
-              Computer Science Engineering student passionate about quantum computing, cybersecurity, 
-              and emerging technologies. Building the future through innovative solutions.
+            <p className="text-sm text-slate-400 max-w-md leading-relaxed mb-5">
+              Computer Science Engineering student exploring quantum computing, cybersecurity, and immersive technology.
             </p>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-3">
               <a
-                href="https://github.com/jayavarshini-ks"
+                href="https://github.com/Jayavarshini-k-s"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors hover:text-cyan-400"
+                aria-label="GitHub"
+                className="p-2.5 rounded-md bg-white/5 hover:bg-sky-300 text-slate-300 hover:text-slate-950 border border-purple-300/20 hover:border-sky-300 transition-colors"
               >
-                <Github size={20} />
+                <Github size={16} />
               </a>
               <a
-                href="https://linkedin.com/in/jayavarshini-ks"
+                href="https://www.linkedin.com/in/jayavarshini-k-s/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors hover:text-blue-400"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-md bg-white/5 hover:bg-sky-300 text-slate-300 hover:text-slate-950 border border-purple-300/20 hover:border-sky-300 transition-colors"
               >
-                <Linkedin size={20} />
+                <Linkedin size={16} />
               </a>
               <a
                 href="mailto:jayavarshiniks1@gmail.com"
-                className="flex items-center justify-center w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors hover:text-cyan-400"
+                aria-label="Email"
+                className="p-2.5 rounded-md bg-white/5 hover:bg-sky-300 text-slate-300 hover:text-slate-950 border border-purple-300/20 hover:border-sky-300 transition-colors"
               >
-                <Mail size={20} />
+                <Mail size={16} />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <h4 className="font-display text-sm font-semibold tracking-wider uppercase text-sky-300 mb-3">
+              Sections
+            </h4>
+            <ul className="space-y-2 text-sm">
               {[
-                { name: 'About', href: '#about' },
-                { name: 'Skills', href: '#skills' },
-                { name: 'Services', href: '#services' },
-                { name: 'Portfolio', href: '#portfolio' },
-                { name: 'Contact', href: '#contact' },
+                { label: 'About', id: 'about' },
+                { label: 'Skills', id: 'skills' },
+                { label: 'Experience', id: 'services' },
+                { label: 'Projects', id: 'portfolio' },
+                { label: 'Credentials', id: 'certifications' },
               ].map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-cyan-400 transition-colors"
+                <li key={link.id}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(link.id)}
+                    className="text-slate-400 hover:text-sky-300 transition-colors"
                   >
-                    {link.name}
-                  </a>
+                    {link.label}
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Specializations */}
           <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Specializations</h4>
-            <ul className="space-y-2">
-              {[
-                'Quantum Computing',
-                'Cybersecurity',
-                'Virtual Reality',
-                'Blockchain',
-                'Ethical Hacking',
-                'Cryptoanalysis',
-              ].map((spec) => (
-                <li key={spec}>
-                  <span className="text-gray-400">{spec}</span>
-                </li>
-              ))}
+            <h4 className="font-display text-sm font-semibold tracking-wider uppercase text-purple-300 mb-3">
+              Focus Areas
+            </h4>
+            <ul className="space-y-2 text-sm text-slate-400">
+              <li>Quantum Computing</li>
+              <li>Cybersecurity</li>
+              <li>Cryptanalysis</li>
+              <li>Virtual Reality</li>
+              <li>Blockchain</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between">
-          <div className="flex items-center gap-2 text-gray-400 mb-4 md:mb-0">
-            <span>Made with</span>
-            <Heart size={16} className="text-red-500" />
-            <span>and cutting-edge technology</span>
-          </div>
-          
-          <div className="flex items-center gap-4">
-            <p className="text-gray-400 text-sm">
-              © 2024 Jayavarshini K.S. All rights reserved.
-            </p>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center justify-center w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors hover:text-cyan-400"
-            >
-              <ArrowUp size={20} />
-            </button>
-          </div>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-slate-400 font-mono tabular-nums">
+            © 2026 Jayavarshini K.S.
+          </p>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll back to top"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-display font-semibold text-slate-200 hover:text-slate-950 bg-white/5 hover:bg-sky-300 border border-purple-300/20 hover:border-sky-300 transition-colors"
+          >
+            <span>Back to top</span>
+            <ArrowUp size={14} />
+          </button>
         </div>
       </div>
     </footer>

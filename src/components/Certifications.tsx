@@ -1,103 +1,97 @@
-import React, { useState } from 'react';
-import { Award, ExternalLink, Calendar, CheckCircle, Linkedin, X, BookOpen, Cpu } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Award, ExternalLink, Linkedin, X, BookOpen, Cpu } from 'lucide-react';
+import FocusFrame from './FocusFrame';
+import SectionHeading from './SectionHeading';
+import PdfCanvasPreview from './PdfCanvasPreview';
 
-/* ─────────────── Certificate data ─────────────── */
 const certifications = [
   {
     title: 'Quantum Algorithms and Cryptography',
     issuer: 'IIT Madras',
     date: '2025',
-    status: 'Completed',
     description:
-      'Comprehensive understanding of quantum computing principles, quantum circuits, and Qiskit framework.',
+      'Comprehensive understanding of quantum computing principles, quantum circuits, and the Qiskit framework.',
     skills: ['Quantum Circuits', 'Qiskit', 'Quantum Algorithms', 'IBM Composer'],
-    color: 'from-blue-400 to-cyan-500',
     file: '/Certificates/Quantum Algorithms and Cryptography.pdf',
+    accent: 'cyan' as const,
   },
   {
     title: 'Ethical Hacking',
     issuer: 'IIT Kharagpur',
     date: '2024',
-    status: 'Completed',
     description:
       'Foundational knowledge in ethical hacking methodologies, penetration testing, and cybersecurity practices.',
-    skills: ['Penetration Testing', 'Network Security', 'Vulnerability Assessment', 'Kali Linux', 'Wireshark'],
-    color: 'from-red-400 to-orange-500',
+    skills: ['Penetration Testing', 'Network Security', 'Kali Linux', 'Wireshark'],
     file: '/Certificates/Ethical HackingCertificate.pdf',
+    accent: 'rose' as const,
   },
   {
     title: 'Foundations of Cybersecurity',
     issuer: 'Coursera',
     date: '2024',
-    status: 'Completed',
     description:
-      'Foundational knowledge in cybersecurity concepts, attacks in digital age and cybersecurity tools.',
-    skills: ['Python', 'Data Analysis', 'Machine Learning', 'Cyber Tools'],
-    color: 'from-green-400 to-emerald-500',
+      'Foundational knowledge in cybersecurity concepts, modern digital threats, and defensive tooling.',
+    skills: ['Python', 'Data Analysis', 'Security Foundations', 'Cyber Tools'],
     file: '/Certificates/CyberSecurity_Coursera_Certificate.pdf',
+    accent: 'violet' as const,
   },
   {
     title: 'Blockchain Technology Fundamentals',
     issuer: 'Hyperledger Foundation',
     date: '2023',
-    status: 'Completed',
     description:
       'Understanding of blockchain architecture, smart contracts, and decentralized application development.',
     skills: ['Blockchain', 'Smart Contracts', 'DeFi'],
-    color: 'from-purple-400 to-indigo-500',
     file: '/Certificates/Blockchain and its Applications.pdf',
+    accent: 'violet' as const,
   },
   {
     title: 'Introduction to Ethereum Blockchain',
     issuer: 'Coursera',
     date: '2023',
-    status: 'Completed',
     description:
       'Practical introduction to Ethereum architecture, smart contracts, and decentralized application fundamentals.',
     skills: ['Ethereum', 'Solidity', 'Smart Contracts', 'Web3'],
-    color: 'from-yellow-400 to-orange-400',
     file: '/Certificates/Coursera 4OMKX9QJZLYA_Intorduction_to_Ethereum_Blockchain.pdf',
+    accent: 'cyan' as const,
   },
   {
     title: 'Privacy and Security in Online Social Media',
     issuer: 'IIT Madras',
     date: '2024',
-    status: 'Completed',
     description:
       'In-depth study of privacy risks, data security, and protective mechanisms in online social networks.',
     skills: ['Privacy', 'Data Security', 'Social Engineering', 'Network Analysis'],
-    color: 'from-pink-400 to-rose-500',
     file: '/Certificates/Privacy and Security in Online Social Media.pdf',
+    accent: 'rose' as const,
   },
 ];
 
-/* ─────────────── Workshop data ─────────────── */
 const workshops = [
   {
     title: 'IoT and Robotics Workshop',
-    issuer: 'College/Organization',
+    issuer: 'SSN College of Engineering',
     date: '2024',
     description:
-      'Hands-on workshop covering Internet of Things concepts, sensor integration, and robotics fundamentals including hardware-software interaction.',
+      'Hands-on pre-conference workshop covering Internet of Things concepts, sensor integration, and robotics hardware-software interaction.',
     skills: ['IoT', 'Robotics', 'Sensors', 'Embedded Systems'],
-    color: 'from-teal-400 to-cyan-500',
     file: '/Certificates/Workshops/IOT and Robotics workshop.pdf',
-    icon: <Cpu size={24} className="text-white" />,
+    icon: <Cpu size={18} />,
+    accent: 'cyan' as const,
   },
   {
     title: 'Understanding Climate Change',
-    issuer: 'IIT Madras',
+    issuer: 'The American Center, Chennai',
     date: '2024',
     description:
-      'Interdisciplinary workshop by IIT Madras exploring climate science, policy frameworks, and sustainable technology solutions.',
+      'Interdisciplinary workshop exploring climate science, policy frameworks, and sustainable technology solutions.',
     skills: ['Climate Science', 'Sustainability', 'Policy', 'Research'],
-    color: 'from-green-400 to-teal-500',
     file: '/Certificates/Workshops/Understanding Climate change workshop IITM.pdf',
-    icon: <BookOpen size={24} className="text-white" />,
+    icon: <BookOpen size={18} />,
+    accent: 'violet' as const,
   },
 ];
-
-
 
 const getFileUrl = (filePath: string) => {
   if (filePath.startsWith('http://') || filePath.startsWith('https://')) {
@@ -107,288 +101,218 @@ const getFileUrl = (filePath: string) => {
   return `${import.meta.env.BASE_URL}${cleanPath}`;
 };
 
-/* ─────────────── PDF Modal ─────────────── */
-interface ModalProps {
-  file: string;
-  title: string;
-  onClose: () => void;
-}
-
-const PdfModal: React.FC<ModalProps> = ({ file, title, onClose }) => (
-  <div
-    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-    onClick={onClose}
-  >
-    <div
-      className="relative w-full max-w-4xl bg-gray-900 rounded-2xl border border-gray-700 shadow-2xl overflow-hidden"
-      onClick={(e) => e.stopPropagation()}
-    >
-      {/* Modal header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700 bg-gray-800">
-        <h3 className="text-lg font-semibold text-white truncate pr-4">{title}</h3>
-        <div className="flex items-center gap-3 shrink-0">
-          <a
-            href={getFileUrl(file)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 px-3 py-1.5 text-sm bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 rounded-lg border border-cyan-500/30 transition-colors"
-          >
-            <ExternalLink size={14} />
-            Open
-          </a>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-300 hover:text-white transition-colors"
-          >
-            <X size={18} />
-          </button>
-        </div>
-      </div>
-      {/* PDF viewer */}
-      <iframe
-        src={getFileUrl(file) + '#toolbar=1&view=FitH'}
-        className="w-full"
-        style={{ height: '75vh' }}
-        title={title}
-      />
-    </div>
-  </div>
-);
-
-/* ─────────────── Certificate Card ─────────────── */
-interface CertCardProps {
-  cert: (typeof certifications)[0];
-  onView: (file: string, title: string) => void;
-}
-
-const CertCard: React.FC<CertCardProps> = ({ cert, onView }) => (
-  <div className="reveal group bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:border-cyan-400/50 transition-all duration-300 transform hover:scale-[1.02] overflow-hidden flex flex-col shadow-xl">
-    {/* PDF Thumbnail */}
-    <div className="relative w-full bg-gray-950" style={{ height: '200px' }}>
-      <iframe
-        src={getFileUrl(cert.file) + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH'}
-        className="w-full h-full pointer-events-none"
-        title={cert.title + ' preview'}
-        loading="lazy"
-        scrolling="no"
-      />
-      {/* Overlay to capture clicks */}
-      <button
-        onClick={() => onView(cert.file, cert.title)}
-        className="absolute inset-0 w-full h-full bg-transparent hover:bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        aria-label={`View ${cert.title}`}
-      >
-        <span className="px-4 py-2 bg-cyan-500/90 text-white text-sm font-semibold rounded-full shadow-lg">
-          View Certificate
-        </span>
-      </button>
-    </div>
-
-    {/* Card body */}
-    <div className="p-6 flex flex-col flex-1">
-      {/* Header row */}
-      <div className="flex items-start justify-between mb-3">
-        <div className={`p-2.5 bg-gradient-to-r ${cert.color} rounded-xl`}>
-          <Award size={20} className="text-white" />
-        </div>
-        <span
-          className={`px-2 py-1 rounded-full text-xs font-medium ${
-            cert.status === 'Completed'
-              ? 'bg-green-500/20 text-green-400 border border-green-500/30'
-              : 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
-          }`}
-        >
-          {cert.status}
-        </span>
-      </div>
-
-      {/* Content */}
-      <h3 className="text-lg font-bold text-white mb-1 leading-snug">{cert.title}</h3>
-      <div className="flex items-center gap-2 text-cyan-400 mb-2 text-sm">
-        <span className="font-medium">{cert.issuer}</span>
-        <span className="text-gray-500">•</span>
-        <span className="text-gray-400">{cert.date}</span>
-      </div>
-      <p className="text-gray-300 text-sm leading-relaxed mb-4 flex-1">{cert.description}</p>
-
-      {/* Skills */}
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {cert.skills.map((skill, i) => (
-          <span
-            key={i}
-            className="px-2 py-0.5 bg-gray-700/50 text-gray-300 rounded text-xs border border-gray-600"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-
-      {/* View button */}
-      <button
-        onClick={() => onView(cert.file, cert.title)}
-        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gray-700/60 hover:bg-gray-700 border border-gray-600 hover:border-cyan-400/60 text-gray-300 hover:text-cyan-400 text-sm font-medium transition-all duration-200"
-      >
-        <ExternalLink size={14} />
-        View Certificate
-      </button>
-    </div>
-  </div>
-);
-
-/* ─────────────── Workshop Card ─────────────── */
-interface WorkshopCardProps {
-  workshop: (typeof workshops)[0];
-  onView: (file: string, title: string) => void;
-}
-
-const WorkshopCard: React.FC<WorkshopCardProps> = ({ workshop, onView }) => (
-  <div className="reveal group bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:border-teal-400/50 transition-all duration-300 transform hover:scale-[1.02] overflow-hidden flex flex-col shadow-xl">
-    {/* PDF Thumbnail */}
-    <div className="relative w-full bg-gray-950" style={{ height: '200px' }}>
-      <iframe
-        src={getFileUrl(workshop.file) + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH'}
-        className="w-full h-full pointer-events-none"
-        title={workshop.title + ' preview'}
-        loading="lazy"
-        scrolling="no"
-      />
-      <button
-        onClick={() => onView(workshop.file, workshop.title)}
-        className="absolute inset-0 w-full h-full bg-transparent hover:bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        aria-label={`View ${workshop.title}`}
-      >
-        <span className="px-4 py-2 bg-teal-500/90 text-white text-sm font-semibold rounded-full shadow-lg">
-          View Certificate
-        </span>
-      </button>
-    </div>
-
-    {/* Card body */}
-    <div className="p-6 flex flex-col flex-1">
-      <div className="flex items-start justify-between mb-3">
-        <div className={`p-2.5 bg-gradient-to-r ${workshop.color} rounded-xl`}>
-          {workshop.icon}
-        </div>
-        <span className="px-2 py-1 rounded-full text-xs font-medium bg-teal-500/20 text-teal-400 border border-teal-500/30">
-          Completed
-        </span>
-      </div>
-
-      <h3 className="text-lg font-bold text-white mb-1 leading-snug">{workshop.title}</h3>
-      <div className="flex items-center gap-2 text-teal-400 mb-2 text-sm">
-        <span className="font-medium">{workshop.issuer}</span>
-        <span className="text-gray-500">•</span>
-        <span className="text-gray-400">{workshop.date}</span>
-      </div>
-      <p className="text-gray-300 text-sm leading-relaxed mb-4 flex-1">{workshop.description}</p>
-
-      {/* Skills */}
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {workshop.skills.map((skill, i) => (
-          <span
-            key={i}
-            className="px-2 py-0.5 bg-gray-700/50 text-gray-300 rounded text-xs border border-gray-600"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-
-      <button
-        onClick={() => onView(workshop.file, workshop.title)}
-        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gray-700/60 hover:bg-gray-700 border border-gray-600 hover:border-teal-400/60 text-gray-300 hover:text-teal-400 text-sm font-medium transition-all duration-200"
-      >
-        <ExternalLink size={14} />
-        View Certificate
-      </button>
-    </div>
-  </div>
-);
-
-/* ─────────────── Main Component ─────────────── */
 const Certifications: React.FC = () => {
   const [modal, setModal] = useState<{ file: string; title: string } | null>(null);
 
-  const openModal = (file: string, title: string) => setModal({ file, title });
-  const closeModal = () => setModal(null);
+  useEffect(() => {
+    if (!modal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModal(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [modal]);
 
   return (
-    <>
-      {/* ── Certifications Section ── */}
-      <section id="certifications" className="py-20 bg-transparent">
-        <div className="container mx-auto px-4">
-          {/* Heading */}
-          <div className="reveal text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
-              Certifications &amp; <span className="text-outline">Credentials</span>
-            </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Professional certifications validating expertise in emerging technologies and cybersecurity
-            </p>
-          </div>
+    <section id="certifications" className="relative py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <SectionHeading
+          kicker="Credentials"
+          lead="Certifications &"
+          outline="Workshops"
+          caption="Verified credentials across quantum computing, cybersecurity, blockchain, and interdisciplinary engineering."
+        />
 
-          {/* Certifications Grid */}
-          <div className="w-full grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {certifications.map((cert, index) => (
-              <CertCard key={index} cert={cert} onView={openModal} />
-            ))}
-          </div>
+        {/* Certifications Grid with live PDF canvas previews */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 items-stretch">
+          {certifications.map((cert, index) => {
+            const pdfUrl = getFileUrl(cert.file);
+            return (
+              <FocusFrame key={cert.title} accent={cert.accent} delay={index * 0.05} className="w-full">
+                <div className="relative w-full aspect-[4/3] bg-white overflow-hidden border-b border-purple-300/15">
+                  <PdfCanvasPreview src={pdfUrl} title={cert.title} maxWidth={600} />
+                  <button
+                    type="button"
+                    onClick={() => setModal({ file: cert.file, title: cert.title })}
+                    aria-label={`View ${cert.title} certificate`}
+                    className="absolute inset-0 bg-[#0b0618]/0 hover:bg-[#0b0618]/45 flex items-center justify-center opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-all duration-200"
+                  >
+                    <span className="px-4 py-2 font-display text-xs font-semibold tracking-wide text-slate-950 bg-sky-300 rounded-md shadow-lg">
+                      View Certificate
+                    </span>
+                  </button>
+                </div>
 
-          {/* Call to Action */}
-          <div className="reveal mt-8 text-center">
-            <div className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 max-w-2xl mx-auto shadow-xl">
-              <h3 className="text-2xl font-bold text-white mb-4">Continuous Learning</h3>
-              <p className="text-gray-300 mb-6">
-                I'm constantly expanding my knowledge and earning new certifications in emerging
-                technologies. Stay updated with my latest achievements and professional development.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="https://www.linkedin.com/in/jayavarshini-k-s/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 rounded-lg transition-all duration-300"
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <Award size={18} className="text-sky-300 shrink-0" />
+                    <span className="font-mono text-[11px] text-purple-200/85 tabular-nums text-right">
+                      {cert.issuer} · {cert.date}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-lg font-bold text-white leading-snug mb-2">
+                    {cert.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-300/90 leading-relaxed mb-4 flex-1">
+                    {cert.description}
+                  </p>
+
+                  <p className="text-xs text-purple-200/75 mb-5">
+                    {cert.skills.join(' · ')}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => setModal({ file: cert.file, title: cert.title })}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-md font-display text-xs font-semibold tracking-wide text-sky-200 hover:text-slate-950 bg-white/5 hover:bg-sky-300 border border-purple-300/20 hover:border-sky-300 transition-all duration-200"
+                  >
+                    <ExternalLink size={14} />
+                    <span>Open Certificate</span>
+                  </button>
+                </div>
+              </FocusFrame>
+            );
+          })}
+        </div>
+
+        {/* Workshops Row with live PDF canvas previews */}
+        <div className="mb-12">
+          <h3 className="font-display text-2xl md:text-3xl font-bold text-center text-white mb-8">
+            Workshops &amp; <span className="text-earth-outline">Events</span>
+          </h3>
+          <div className="max-w-4xl mx-auto grid sm:grid-cols-2 gap-6 items-stretch">
+            {workshops.map((ws, index) => {
+              const pdfUrl = getFileUrl(ws.file);
+              return (
+                <FocusFrame key={ws.title} accent={ws.accent} delay={index * 0.08} className="w-full">
+                  <div className="relative w-full aspect-[4/3] bg-white overflow-hidden border-b border-purple-300/15">
+                    <PdfCanvasPreview src={pdfUrl} title={ws.title} maxWidth={700} />
+                    <button
+                      type="button"
+                      onClick={() => setModal({ file: ws.file, title: ws.title })}
+                      aria-label={`View ${ws.title} certificate`}
+                      className="absolute inset-0 bg-[#0b0618]/0 hover:bg-[#0b0618]/45 flex items-center justify-center opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-all duration-200"
+                    >
+                      <span className="px-4 py-2 font-display text-xs font-semibold tracking-wide text-slate-950 bg-sky-300 rounded-md shadow-lg">
+                        View Certificate
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="text-sky-300 shrink-0">{ws.icon}</div>
+                      <span className="font-mono text-[11px] text-purple-200/80 tabular-nums text-right">
+                        {ws.issuer} · {ws.date}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-lg font-bold text-white mb-2">
+                      {ws.title}
+                    </h4>
+                    <p className="text-sm text-slate-300 leading-relaxed mb-4 flex-1">
+                      {ws.description}
+                    </p>
+                    <p className="text-xs text-purple-200/75 mb-5">
+                      {ws.skills.join(' · ')}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setModal({ file: ws.file, title: ws.title })}
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-md font-display text-xs font-semibold tracking-wide text-sky-200 hover:text-slate-950 bg-white/5 hover:bg-sky-300 border border-purple-300/20 hover:border-sky-300 transition-all duration-200"
+                    >
+                      <ExternalLink size={14} />
+                      <span>Open Certificate</span>
+                    </button>
+                  </div>
+                </FocusFrame>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Quiet Continuous Learning callout */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center"
+        >
+          <a
+            href="https://www.linkedin.com/in/jayavarshini-k-s/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 font-display text-sm font-semibold tracking-wide text-slate-100 bg-white/5 hover:bg-sky-300 hover:text-slate-950 border border-purple-300/30 hover:border-sky-300 rounded-md transition-all duration-200 whitespace-nowrap"
+          >
+            <Linkedin size={16} />
+            <span>More credentials on LinkedIn</span>
+          </a>
+        </motion.div>
+      </div>
+
+      {/* Smooth animated Certificate Viewer Modal using high-res PDF canvas */}
+      <AnimatePresence>
+        {modal && (
+          <motion.div
+            key="pdf-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setModal(null)}
+            className="fixed inset-0 z-[100] bg-[#06030f]/85 backdrop-blur-md flex items-center justify-center p-4"
+          >
+            <motion.div
+              key="pdf-modal-panel"
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pdf-modal-title"
+              className="relative w-full max-w-4xl rounded-2xl bg-[#110828] border border-sky-300/35 shadow-[0_30px_90px_rgba(0,0,0,0.8)] overflow-hidden"
+            >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-purple-300/20 bg-[#170c36]">
+                <h3
+                  id="pdf-modal-title"
+                  className="font-display text-lg font-bold text-white truncate pr-4"
                 >
-                  <Linkedin size={20} />
-                  <span>Follow on LinkedIn</span>
-                </a>
-                <button
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-700 hover:bg-gray-600 border border-gray-600 hover:border-cyan-400 rounded-lg transition-all duration-300"
-                >
-                  <span>Get In Touch</span>
-                </button>
+                  {modal.title}
+                </h3>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={encodeURI(getFileUrl(modal.file))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-display font-semibold bg-sky-400/15 hover:bg-sky-300 text-sky-200 hover:text-slate-950 rounded-md border border-sky-300/30 transition-colors"
+                  >
+                    <ExternalLink size={14} />
+                    <span>Open PDF</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setModal(null)}
+                    aria-label="Close certificate viewer"
+                    className="p-1.5 rounded-md bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Workshops Section ── */}
-      <section id="workshops" className="py-20 bg-transparent">
-        <div className="container mx-auto px-4">
-          {/* Heading */}
-          <div className="reveal text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
-              Workshops &amp; <span className="text-outline">Events</span>
-            </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Hands-on workshops and collaborative learning experiences that broaden my technical and interdisciplinary knowledge
-            </p>
-          </div>
-
-          {/* Workshop cards — centred with max-width */}
-          <div className="max-w-3xl mx-auto grid sm:grid-cols-2 gap-8">
-            {workshops.map((workshop, index) => (
-              <WorkshopCard key={index} workshop={workshop} onView={openModal} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── PDF Modal ── */}
-      {modal && <PdfModal file={modal.file} title={modal.title} onClose={closeModal} />}
-    </>
+              <div className="w-full max-h-[76vh] bg-[#0b0618] p-4 flex items-center justify-center overflow-auto">
+                <div className="w-full aspect-[4/3] max-h-[70vh] rounded-lg overflow-hidden shadow-2xl bg-white">
+                  <PdfCanvasPreview src={getFileUrl(modal.file)} title={modal.title} maxWidth={1400} />
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 };
 

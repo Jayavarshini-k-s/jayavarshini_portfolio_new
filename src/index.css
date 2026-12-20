@@ -4,62 +4,278 @@
 
 @layer base {
   :root {
-    --background: 220 20% 6%; /* #050505 - true dark */
-    --foreground: 210 40% 96%;
+    --background: 259 60% 6%; /* #0b0618 - deep cosmic void */
+    --foreground: 220 35% 96%;
+    --earth-cyan: #38bdf8;
+    --galaxy-violet: #c084fc;
+    --meteor-rose: #f472b6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0618;
+    color: #f1f5f9;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0b0618;
+    color: hsl(var(--foreground));
+    line-height: 1.65;
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Chakra Petch', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  /* Accessible crisp focus-visible ring matching the galaxy reticle motif */
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
   }
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  /* Hide default cursor globally */
-  cursor: none;
-}
-
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  line-height: 1.6;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
+/* Custom scrollbar tuned to the template's cyan-violet Earth/space horizon */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #0b0618;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #00d4ff, #8b5cf6);
-  border-radius: 4px;
+  background: linear-gradient(180deg, #38bdf8, #c084fc);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #00b8e6, #7c3aed);
+  background: linear-gradient(180deg, #7dd3fc, #e879f9);
 }
 
-/* Gradient text animation */
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Selection styling */
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #f8fafc;
 }
 
-.animate-gradient {
-  background: linear-gradient(-45deg, #00d4ff, #8b5cf6, #ec4899, #00d4ff);
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
+/* Signature outlined neon heading inspired by "HELLO FELLOW GALAXY MEMBER" / "I AM JAY" */
+.text-galaxy-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(216, 180, 254, 0.92);
+  text-shadow: 0 0 18px rgba(192, 132, 252, 0.38);
 }
 
-/* Utilities for truncating text */
+.text-earth-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(125, 211, 252, 0.92);
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+}
+
+/* Cosmic card surface with subtle hairline and spotlight hover */
+.cosmic-panel {
+  background: linear-gradient(160deg, rgba(24, 14, 52, 0.72), rgba(11, 8, 28, 0.84));
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cosmic-panel:hover,
+.cosmic-panel:focus-within {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 18px 45px -20px rgba(56, 189, 248, 0.28),
+    0 0 0 1px rgba(192, 132, 252, 0.12);
+}
+
+/* Subtle section shimmer marquee divider */
+@keyframes marquee-drift {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-drift {
+  display: flex;
+  width: max-content;
+  animation: marquee-drift 38s linear infinite;
+}
+
+.animate-marquee-drift:hover {
+  animation-play-state: paused;
+}
+
+/* Shooting star diagonal streak echoing the template meteors */
+@keyframes meteor-streak {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.3);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+    transform: translate3d(-40px, 25px, 0) rotate(-32deg) scaleX(1);
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-340px, 210px, 0) rotate(-32deg) scaleX(0.75);
+    opacity: 0;
+  }
+}
+
+.hero-meteor {
+  position: absolute;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(244, 114, 182, 0.65) 35%, transparent);
+  filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.7));
+  pointer-events: none;
+  opacity: 0;
+  animation: meteor-streak 5.5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+/* Gentle breathing halo for the template's interactive CLICK TO OPEN target */
+@keyframes bracket-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.animate-bracket-breathe {
+  animation: bracket-breathe 2.6s ease-in-out infinite;
+}
+
+/* Hyperspace warp ring flash during section launch */
+@keyframes warp-pulse {
+  0% {
+    transform: scale(0.18);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-warp-pulse {
+  animation: warp-pulse 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle anti-gravity floating animations for HD space artwork portals */
+@keyframes space-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(10px, -18px, 0) rotate(1.6deg); }
+}
+
+@keyframes space-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-14px, 16px, 0) rotate(-1.8deg); }
+}
+
+.space-float-a {
+  animation: space-float-a 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.space-float-b {
+  animation: space-float-b 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Background UFO saucer & alien cruise paths */
+@keyframes ufo-cruise-ltr {
+  0% { transform: translate3d(-22vw, 0, 0) rotate(-4deg); }
+  25% { transform: translate3d(18vw, -22px, 0) rotate(3deg); }
+  50% { transform: translate3d(52vw, 18px, 0) rotate(-2deg); }
+  75% { transform: translate3d(84vw, -16px, 0) rotate(4deg); }
+  100% { transform: translate3d(122vw, 6px, 0) rotate(-3deg); }
+}
+
+@keyframes ufo-cruise-rtl {
+  0% { transform: translate3d(22vw, 0, 0) rotate(4deg); }
+  25% { transform: translate3d(-20vw, 24px, 0) rotate(-3deg); }
+  50% { transform: translate3d(-56vw, -18px, 0) rotate(2deg); }
+  75% { transform: translate3d(-88vw, 20px, 0) rotate(-4deg); }
+  100% { transform: translate3d(-126vw, -8px, 0) rotate(3deg); }
+}
+
+@keyframes ufo-cruise-diag {
+  0% { transform: translate3d(18vw, 14vh, 0) scale(0.85) rotate(-14deg); }
+  50% { transform: translate3d(-52vw, -24vh, 0) scale(1) rotate(-8deg); }
+  100% { transform: translate3d(-122vw, -64vh, 0) scale(0.8) rotate(-16deg); }
+}
+
+.ufo-cruise-ltr {
+  animation: ufo-cruise-ltr 26s linear infinite;
+  will-change: transform;
+}
+
+.ufo-cruise-rtl {
+  animation: ufo-cruise-rtl 32s linear infinite;
+  animation-delay: -9s;
+  will-change: transform;
+}
+
+.ufo-cruise-diag {
+  animation: ufo-cruise-diag 38s linear infinite;
+  animation-delay: -16s;
+  will-change: transform;
+}
+
+/* Smooth orbiting conic-gradient border glow for the Hero showcase card */
+@keyframes hero-border-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes hero-halo-pulse {
+  0%, 100% { opacity: 0.48; transform: scale(0.985); }
+  50% { opacity: 0.82; transform: scale(1.015); }
+}
+
+.hero-border-conic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #38bdf8 0deg,
+    #34d399 68deg,
+    rgba(56, 189, 248, 0.15) 115deg,
+    #c084fc 180deg,
+    #f472b6 242deg,
+    rgba(192, 132, 252, 0.18) 295deg,
+    #38bdf8 360deg
+  );
+  animation: hero-border-spin 7.5s linear infinite;
+  will-change: transform;
+}
+
+.hero-border-conic-fast {
+  animation-duration: 3.2s;
+}
+
+.hero-halo-glow {
+  animation: hero-halo-pulse 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Line clamp helper */
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -67,127 +283,45 @@ html {
   overflow: hidden;
 }
 
-/* Glow effects */
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+/* Tabular numerals helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+/* Scrollbar-less horizontal scrolling for mobile filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* Custom animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-/* Scroll Reveal Classes */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Stagger reveals */
-.reveal.delay-100 { transition-delay: 100ms; }
-.reveal.delay-200 { transition-delay: 200ms; }
-.reveal.delay-300 { transition-delay: 300ms; }
-
-/* Text Outline Utility */
-.text-outline {
-  -webkit-text-stroke: 1.5px currentColor;
-  -webkit-text-fill-color: transparent;
-}
-.text-outline-thin {
-  -webkit-text-stroke: 1px currentColor;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Mesh Gradient Animation */
-@keyframes mesh-shift {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(10vw, -15vh) scale(1.1); }
-  66% { transform: translate(-10vw, 15vh) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Particle effects */
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: particle 8s linear infinite;
-}
-
-@keyframes particle {
-  0% {
-    transform: translateY(100vh) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-100vh) rotate(360deg);
-    opacity: 0;
+/* Custom cursor enabled only on fine-pointer desktops */
+@media (pointer: fine) {
+  body.reticle-enabled,
+  body.reticle-enabled a,
+  body.reticle-enabled button {
+    cursor: none;
   }
 }
 
-/* Selection styling */
-::selection {
-  background: rgba(0, 212, 255, 0.3);
-  color: #ffffff;
-}
-
-::-moz-selection {
-  background: rgba(0, 212, 255, 0.3);
-  color: #ffffff;
-}
-
-/* Focus styles */
-*:focus {
-  outline: 2px solid #00d4ff;
-  outline-offset: 2px;
-}
-
-/* Responsive utilities */
-@media (max-width: 768px) {
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  
-  * {
-    cursor: auto; /* Re-enable default cursor on mobile */
+  .animate-marquee-drift,
+  .hero-meteor,
+  .animate-bracket-breathe,
+  .animate-warp-pulse,
+  .space-float-a,
+  .space-float-b,
+  .ufo-cruise-ltr,
+  .ufo-cruise-rtl,
+  .ufo-cruise-diag,
+  .hero-border-conic,
+  .hero-halo-glow {
+    animation: none !important;
   }
 }

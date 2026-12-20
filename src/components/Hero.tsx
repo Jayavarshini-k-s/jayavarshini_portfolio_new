@@ -1,143 +1,218 @@
-import React from 'react';
-import { ChevronDown, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { useParallax } from '../hooks/useParallax';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
+import heroSpaceHd from '../assets/images/hero_space_hd_1797756225757.jpg';
 
-const Hero: React.FC = () => {
-  const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
-  const parallaxOffset = useParallax(0.4);
-  const slowParallax = useParallax(0.15);
-  
-  const titles = [
-    'Aspiring Quantum Computing and Cybersecurity Enthusiast',
-    'VR Developer & Immersive Technology Creator',
-    'Full-Stack Web Application Developer',
-    'Mobile App Developer & UI/UX Designer',
-    'Database Systems & Backend Developer',
-    'Blockchain Technology Explorer',
-    'Ethical Hacker & Security Researcher',
-    'Machine Learning & AI Enthusiast'
-  ];
+interface HeroProps {
+  onOpenPortfolio: () => void;
+}
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
-    }, 3000); // Change title every 3 seconds
+const marqueeItems = [
+  'Quantum Computing',
+  'Cybersecurity',
+  'Cryptanalysis',
+  'Virtual Reality',
+  'Full-Stack Engineering',
+  'Blockchain',
+  'Ethical Hacking',
+  'Machine Learning',
+];
 
-    return () => clearInterval(interval);
-  }, [titles.length]);
+const Hero: React.FC<HeroProps> = ({ onOpenPortfolio }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isPortalHovered, setIsPortalHovered] = useState(false);
 
-  const scrollToAbout = () => {
-    const element = document.getElementById('about');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Smooth scroll-linked depth retreat when leaving the Hero portal
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const stageY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.22]);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Animated Background - Made transparent to let global MeshGradient show */}
-      <div 
-        className="absolute inset-0 opacity-30 pointer-events-none"
-        style={{ transform: `translateY(${slowParallax}px)` }}
-      >
-        <div 
-          className="absolute inset-0"
-          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}bg-pattern.svg)` }}
-        ></div>
-      </div>
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative z-10 w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0b0618] pt-20 sm:pt-24"
+    >
+      {/* Subtle cosmic ambient glow filling space around the framed HD thumbnail */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 72% 52% at 50% 48%, rgba(56, 189, 248, 0.16), rgba(107, 33, 168, 0.24) 45%, #0b0618 82%), linear-gradient(180deg, #12062a 0%, #0b0618 65%, #0b0618 100%)',
+        }}
+      />
 
-      {/* Floating Particles with parallax */}
-      <div 
-        className="absolute inset-0 overflow-hidden pointer-events-none"
-        style={{ transform: `translateY(${parallaxOffset}px)` }}
+      {/* Centered, rounded-corner HD hero thumbnail card with glowing orbiting transition border */}
+      <motion.div
+        style={{ scale: stageScale, y: stageY, opacity: stageOpacity }}
+        className="relative flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 will-change-transform"
       >
-        <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-cyan-400 rounded-full animate-ping glow-cyan"></div>
-        <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-purple-500 rounded-full animate-pulse glow-purple"></div>
-        <div className="absolute bottom-1/4 left-1/3 w-2.5 h-2.5 bg-cyan-400 rounded-full animate-ping delay-1000"></div>
-        <div className="absolute bottom-1/3 right-1/4 w-2 h-2 bg-purple-500 rounded-full animate-pulse delay-500 glow-purple"></div>
-      </div>
+        <div
+          className="relative w-full max-w-[min(92vw,1180px,calc((100svh-11.5rem)*1.7778))]"
+        >
+          {/* Outer soft multi-hue neon halo behind the rounded frame */}
+          <div
+            aria-hidden="true"
+            className={`hero-halo-glow absolute -inset-3 sm:-inset-4 rounded-[34px] sm:rounded-[42px] pointer-events-none blur-2xl transition-opacity duration-500 ${
+              isPortalHovered ? 'opacity-95' : 'opacity-65'
+            }`}
+            style={{
+              background:
+                'linear-gradient(125deg, rgba(56, 189, 248, 0.52) 0%, rgba(52, 211, 153, 0.36) 28%, rgba(192, 132, 252, 0.48) 65%, rgba(244, 114, 182, 0.46) 100%)',
+            }}
+          />
 
-      <div className="container mx-auto px-4 text-center relative z-10">
-        <div className="max-w-5xl mx-auto">
-          {/* Profile Image Placeholder */}
-          <div className="reveal w-48 h-48 mx-auto mb-8 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 p-1 shadow-2xl shadow-cyan-500/20">
-            <div className="w-full h-full bg-gray-900 rounded-full flex items-center justify-center overflow-hidden border-2 border-background">
-              {/* Replace this src with your actual profile picture URL */}
-              <img 
-                src="https://avatars.githubusercontent.com/u/183574076?s=400&u=a3550a7b6137d2b1a7d963bc302c3c9ecce4e5c2&v=4" 
-                alt="Jayavarshini K.S." 
-                className="w-full h-full object-cover rounded-full"
+          {/* Orbiting conic-gradient glowing transition border */}
+          <div
+            className={`relative p-[2.5px] sm:p-[3.5px] rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-[0_24px_80px_-12px_rgba(8,4,20,0.9),0_0_38px_-6px_rgba(56,189,248,0.42)] transition-shadow duration-500 ${
+              isPortalHovered
+                ? 'shadow-[0_28px_90px_-10px_rgba(8,4,20,0.95),0_0_56px_-2px_rgba(52,211,153,0.62)]'
+                : ''
+            }`}
+          >
+            <div
+              aria-hidden="true"
+              className={`hero-border-conic pointer-events-none ${
+                isPortalHovered ? 'hero-border-conic-fast' : ''
+              }`}
+            />
+
+            {/* Crisp HD rounded viewport window */}
+            <div className="relative w-full aspect-[16/9] rounded-[21.5px] sm:rounded-[28.5px] overflow-hidden bg-[#0e0622] ring-1 ring-inset ring-white/15">
+              {/* Ultra-sharp HD recreated template artwork */}
+              <img
+                src={heroSpaceHd}
+                alt="Cosmic welcome banner: Hello Fellow Galaxy Member, A Message From Earth, I Am Jay, featuring an astronaut sitting on Earth above Click To Open"
+                decoding="sync"
+                className="w-full h-full object-cover object-center select-none pointer-events-none contrast-[1.03] saturate-[1.04]"
               />
+
+              {/* Subtle glossy top edge rim sheen & inner vignette */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none rounded-[21.5px] sm:rounded-[28.5px]"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 18%, transparent 86%, rgba(11,6,24,0.34) 100%)',
+                  boxShadow: 'inset 0 0 36px 4px rgba(11, 6, 24, 0.35)',
+                }}
+              />
+
+              {/* Animated shooting stars echoing the template's diagonal meteors */}
+              <span
+                aria-hidden="true"
+                className="hero-meteor w-28 sm:w-44"
+                style={{ top: '12%', left: '34%', animationDelay: '0.6s', animationDuration: '5.2s' }}
+              />
+              <span
+                aria-hidden="true"
+                className="hero-meteor w-20 sm:w-36"
+                style={{ top: '20%', left: '92%', animationDelay: '2.9s', animationDuration: '6.1s' }}
+              />
+              <span
+                aria-hidden="true"
+                className="hero-meteor w-16 sm:w-28"
+                style={{ top: '6%', left: '72%', animationDelay: '4.4s', animationDuration: '5.6s' }}
+              />
+
+              {/* Glowing Earth horizon pulse responding to hover over CLICK TO OPEN */}
+              <div
+                aria-hidden="true"
+                className={`absolute left-[18%] right-[18%] bottom-[-6%] h-[42%] rounded-[50%] pointer-events-none transition-all duration-500 ease-out ${
+                  isPortalHovered ? 'opacity-100 scale-105' : 'opacity-40 scale-100'
+                }`}
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.32), rgba(52, 211, 153, 0.16) 45%, transparent 72%)',
+                }}
+              />
+
+              {/* Subtle astronaut beacon pulse right behind the astronaut on Earth */}
+              <motion.span
+                aria-hidden="true"
+                animate={{ opacity: [0.35, 0.78, 0.35], scale: [0.95, 1.08, 0.95] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute left-[47.5%] top-[49.5%] w-[6%] h-[11%] rounded-full pointer-events-none"
+                style={{
+                  background: 'radial-gradient(circle, rgba(125, 211, 252, 0.42), transparent 70%)',
+                }}
+              />
+
+              {/* Live interactive viewfinder hit target aligned directly over "CLICK TO OPEN" */}
+              <button
+                type="button"
+                onClick={onOpenPortfolio}
+                onMouseEnter={() => setIsPortalHovered(true)}
+                onMouseLeave={() => setIsPortalHovered(false)}
+                onFocus={() => setIsPortalHovered(true)}
+                onBlur={() => setIsPortalHovered(false)}
+                aria-label="Open Jayavarshini K.S. portfolio"
+                className="group absolute left-[41.2%] top-[71.5%] w-[17.6%] h-[23%] rounded-lg bg-transparent focus-visible:outline-none z-20 flex items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-0 rounded-md transition-all duration-300 ease-out ${
+                    isPortalHovered
+                      ? 'opacity-100 scale-105 bg-sky-400/12 shadow-[0_0_32px_rgba(56,189,248,0.5)]'
+                      : 'opacity-80 animate-bracket-breathe'
+                  }`}
+                >
+                  <span className="absolute -top-0.5 -left-0.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-t-2 border-l-2 border-sky-200/90 group-hover:border-emerald-300 group-focus-visible:border-emerald-300 transition-colors" />
+                  <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-t-2 border-r-2 border-purple-200/80 group-hover:border-sky-300 group-focus-visible:border-sky-300 transition-colors" />
+                  <span className="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-b-2 border-l-2 border-purple-200/80 group-hover:border-sky-300 group-focus-visible:border-sky-300 transition-colors" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-b-2 border-r-2 border-sky-200/90 group-hover:border-emerald-300 group-focus-visible:border-emerald-300 transition-colors" />
+                </span>
+              </button>
             </div>
           </div>
 
-          {/* Name and Title */}
-          <h1 className="reveal delay-100 text-6xl md:text-8xl font-black mb-4 tracking-tighter">
-            <span className="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-pulse">
-              Jayavarshini
-            </span>
-            <br />
-            <span className="text-outline text-white/90">
-              K.S.
-            </span>
-          </h1>
-          
-          <h2 className="reveal delay-200 text-xl md:text-2xl text-gray-300 mb-6 font-light h-16 flex items-center justify-center">
-            <span 
-              key={currentTitleIndex}
-              className="animate-fadeInUp"
-            >
-              {titles[currentTitleIndex]}
-            </span>
-          </h2>
-          
-          <p className="reveal delay-300 text-lg md:text-xl text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Exploring the future through quantum algorithms, cybersecurity, and immersive technologies.
-          </p>
+          {/* Sleek corner light dots echoing a futuristic portal viewport */}
+          <span
+            aria-hidden="true"
+            className="hidden sm:block absolute -top-1.5 left-10 w-16 h-[2px] rounded-full bg-gradient-to-r from-transparent via-sky-300/90 to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="hidden sm:block absolute -bottom-1.5 right-10 w-16 h-[2px] rounded-full bg-gradient-to-r from-transparent via-emerald-300/90 to-transparent"
+          />
+        </div>
 
-          {/* Contact Links */}
-          <div className="reveal flex flex-wrap justify-center gap-4 mb-12">
-            <a
-              href="mailto:jayavarshiniks1@gmail.com"
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-cyan-500/40 font-semibold"
-            >
-              <Mail size={20} />
-              <span className="hidden sm:inline">Email</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/jayavarshini-k-s/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-white/5 backdrop-blur-md hover:bg-white/10 border border-white/10 hover:border-cyan-400 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl font-medium"
-            >
-              <Linkedin size={20} />
-              <span className="hidden sm:inline">LinkedIn</span>
-            </a>
-            <a
-              href="https://github.com/Jayavarshini-k-s"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-white/5 backdrop-blur-md hover:bg-white/10 border border-white/10 hover:border-cyan-400 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl font-medium"
-            >
-              <Github size={20} />
-              <span className="hidden sm:inline">GitHub</span>
-            </a>
-          </div>
+        {/* Mobile-friendly accessible launch control below artwork on compact viewports */}
+        <div className="sm:hidden relative z-20 flex flex-col items-center gap-3 pt-6 text-center">
+          <button
+            type="button"
+            onClick={onOpenPortfolio}
+            className="inline-flex items-center gap-2 px-6 py-3 font-display text-sm font-semibold tracking-wider uppercase text-white bg-sky-500/20 border border-sky-300/60 hover:bg-sky-500/30 rounded-xl transition-colors whitespace-nowrap"
+          >
+            <span>Open Portfolio</span>
+            <ArrowDown size={16} />
+          </button>
+        </div>
+      </motion.div>
 
-          {/* Scroll Indicator */}
-          <div className="reveal animate-bounce">
-            <button
-              onClick={scrollToAbout}
-              className="p-3 rounded-full border-2 border-white/10 hover:border-cyan-400 transition-colors duration-300 bg-background/50 backdrop-blur-sm"
-            >
-              <ChevronDown size={28} className="text-cyan-400 transition-colors" />
-            </button>
-          </div>
+      {/* Elegant animated domain marquee divider below the hero portal */}
+      <div className="relative z-20 w-full border-y border-purple-300/15 bg-[#0d0720]/80 backdrop-blur-md py-3.5 overflow-hidden">
+        <div className="animate-marquee-drift flex items-center gap-8 text-xs font-mono tracking-[0.18em] uppercase text-slate-300/80 whitespace-nowrap">
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <span key={idx} className="inline-flex items-center gap-8 shrink-0">
+              <span className={idx % 2 === 0 ? 'text-sky-200/90' : 'text-purple-200/90'}>
+                {item}
+              </span>
+              <span aria-hidden="true" className="text-purple-400/50">
+                /
+              </span>
+            </span>
+          ))}
         </div>
       </div>
     </section>
-  )
+  );
 };
 
 export default Hero;

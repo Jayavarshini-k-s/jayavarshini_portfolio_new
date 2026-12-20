@@ -1,114 +1,122 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, MessageCircle } from 'lucide-react';
+import React from 'react';
+import { Mail, MapPin, Github, Linkedin, ArrowUpRight } from 'lucide-react';
+import FocusFrame from './FocusFrame';
+import SectionHeading from './SectionHeading';
 
 const Contact: React.FC = () => {
-  const contactInfo = [
+  const socialLinks = [
     {
-      icon: <Mail size={20} />,
-      title: 'Email',
-      value: 'jayavarshiniks1@gmail.com',
-      link: 'mailto:jayavarshiniks1@gmail.com',
+      icon: <Github size={18} />,
+      name: 'GitHub',
+      link: 'https://github.com/Jayavarshini-k-s',
     },
     {
-      icon: <MapPin size={20} />,
-      title: 'Location',
-      value: 'Chennai, Tamil Nadu, India',
-      link: '#',
+      icon: <Linkedin size={18} />,
+      name: 'LinkedIn',
+      link: 'https://www.linkedin.com/in/jayavarshini-k-s/',
     },
   ];
 
-  const socialLinks = [
-    {
-      icon: <Github size={20} />,
-      name: 'GitHub',
-      link: 'https://github.com/Jayavarshini-k-s',
-      color: 'hover:text-gray-400',
-    },
-    {
-      icon: <Linkedin size={20} />,
-      name: 'LinkedIn',
-      link: 'https://www.linkedin.com/in/jayavarshini-k-s/',
-      color: 'hover:text-blue-400',
-    },
-    {
-      icon: <MessageCircle size={20} />,
-      name: 'Discord',
-      link: 'https://discord.com/users/jayavarshini',
-      color: 'hover:text-indigo-400',
-    },
+  const areas = [
+    'Quantum Computing Research',
+    'Cybersecurity Consulting',
+    'VR Development Projects',
+    'Technical Collaborations',
+    'Speaking Engagements',
   ];
 
   return (
-    <section id="contact" className="py-20 bg-transparent">
-      <div className="container mx-auto px-4">
-        <div className="reveal text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight">
-            Get In <span className="text-outline">Touch</span>
-          </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Ready to collaborate on quantum computing, cybersecurity, or VR projects? Let's connect!
-          </p>
-        </div>
+    <section id="contact" className="relative py-24 md:py-32">
+      <div className="max-w-5xl mx-auto px-5 md:px-8">
+        <SectionHeading
+          kicker="Connect"
+          lead="Get In"
+          outline="Touch"
+          caption="Open to collaborations in quantum computing, cybersecurity, virtual reality, and software engineering."
+        />
 
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12">
-          {/* Contact Information */}
-          <div className="lg:col-span-5 max-w-4xl mx-auto space-y-8">
-            <div className="reveal delay-100 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-xl">
-              <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <a
-                    key={index}
-                    href={info.link}
-                    className="flex items-center gap-4 p-4 bg-gray-700/50 rounded-xl hover:bg-gray-700 transition-all duration-300 group"
-                  >
-                    <div className="p-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-lg group-hover:scale-110 transition-transform">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <p className="text-gray-400 text-sm">{info.title}</p>
-                      <p className="text-white font-medium">{info.value}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
+        <div className="grid md:grid-cols-2 gap-6 items-stretch">
+          <FocusFrame accent="cyan" className="p-8" delay={0.05}>
+            <h3 className="font-display text-2xl font-bold text-white mb-6">
+              Direct Channels
+            </h3>
 
-            {/* Social Links */}
-            <div className="reveal delay-200 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-xl">
-              <h3 className="text-2xl font-bold text-white mb-6">Connect With Me</h3>
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.link}
-                    className={`flex items-center justify-center w-12 h-12 bg-gray-700/50 hover:bg-gray-700 rounded-xl transition-all duration-300 transform hover:scale-110 ${social.color}`}
-                  >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Availability */}
-            <div className="reveal delay-300 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 backdrop-blur-md rounded-2xl p-8 border border-cyan-400/20 shadow-xl">
-              <h3 className="text-xl font-bold text-cyan-400 mb-4">Available For</h3>
-              <div className="space-y-3">
-                {[
-                  'Quantum Computing Research',
-                  'Cybersecurity Consulting',
-                  'VR Development Projects',
-                  'Technical Collaborations',
-                  'Speaking Engagements',
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" />
-                    <span className="text-gray-300">{item}</span>
+            <div className="space-y-4 mb-8">
+              <a
+                href="mailto:jayavarshiniks1@gmail.com"
+                className="flex items-center justify-between gap-4 p-4 rounded-xl bg-white/[0.03] hover:bg-sky-400/10 border border-purple-300/15 hover:border-sky-300/50 transition-all duration-200 group/link"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <Mail size={18} className="text-sky-300 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                      Email
+                    </p>
+                    <p className="text-sm md:text-base text-white truncate">
+                      jayavarshiniks1@gmail.com
+                    </p>
                   </div>
-                ))}
+                </div>
+                <ArrowUpRight
+                  size={16}
+                  className="text-slate-400 group-hover/link:text-sky-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all shrink-0"
+                />
+              </a>
+
+              <div className="flex items-center gap-3.5 p-4 rounded-xl bg-white/[0.03] border border-purple-300/15">
+                <MapPin size={18} className="text-purple-300 shrink-0" />
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    Location
+                  </p>
+                  <p className="text-sm md:text-base text-white">
+                    Chennai, Tamil Nadu, India
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+
+            <div className="flex flex-wrap gap-3 mt-auto">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 hover:bg-sky-300 border border-purple-300/20 hover:border-sky-300 text-slate-200 hover:text-slate-950 text-sm font-medium transition-all duration-200"
+                >
+                  {social.icon}
+                  <span>{social.name}</span>
+                </a>
+              ))}
+            </div>
+          </FocusFrame>
+
+          <FocusFrame accent="violet" className="p-8" delay={0.12}>
+            <h3 className="font-display text-2xl font-bold text-white mb-6">
+              Available For
+            </h3>
+
+            <ul className="space-y-3 mb-8">
+              {areas.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center justify-between py-2.5 border-b border-purple-300/15 last:border-b-0 text-sm md:text-base text-slate-200"
+                >
+                  <span>{item}</span>
+                  <span aria-hidden="true" className="w-1.5 h-1.5 bg-sky-300/70 rotate-45" />
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href="mailto:jayavarshiniks1@gmail.com"
+              className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-display text-sm font-semibold tracking-wide text-slate-950 bg-sky-300 hover:bg-white rounded-md transition-all duration-200 hover:shadow-[0_0_24px_rgba(56,189,248,0.45)]"
+            >
+              <span>Send an Email</span>
+              <ArrowUpRight size={16} />
+            </a>
+          </FocusFrame>
         </div>
       </div>
     </section>

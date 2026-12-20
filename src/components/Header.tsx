@@ -1,101 +1,159 @@
-import React, { useState } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   activeSection: string;
+  onNavigate: (id: string) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ activeSection }) => {
+const navItems = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'services', label: 'Experience' },
+  { id: 'portfolio', label: 'Projects' },
+  { id: 'certifications', label: 'Credentials' },
+];
+
+const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
-    }
-  };
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'services', label: 'Experience' },
-    { id: 'portfolio', label: 'Projects' },
-    { id: 'certifications', label: 'Certifications' },
-    { id: 'contact', label: 'Contact' },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const handleResumeDownload = () => {
-    const link = document.createElement('a');
-    const basePath = import.meta.env.BASE_URL;
-    const cleanPath = basePath.endsWith('/') ? basePath : basePath + '/';
-    link.href = `${cleanPath}resume.pdf`;
-    link.download = 'Jayavarshini_KS_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleNav = (id: string) => {
+    setIsMenuOpen(false);
+    onNavigate(id);
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-background/60 backdrop-blur-md border-b border-white/10">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Jayavarshini K.S.
-          </div>
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#0b0618]/82 backdrop-blur-xl border-b border-purple-300/15 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+          : 'bg-gradient-to-b from-[#0e0622]/75 to-transparent border-b border-transparent'
+      }`}
+    >
+      {/* Razor-thin scroll progress beam along top edge */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="origin-left h-[2px] w-full bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400"
+      />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
+      <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single text wordmark */}
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNav('home');
+          }}
+          className="font-display text-lg md:text-xl font-bold tracking-wide text-slate-50 hover:text-sky-300 transition-colors whitespace-nowrap shrink-0"
+        >
+          Jayavarshini K.S.
+        </a>
+
+        {/* Zone 2: 5 concise single-line text nav links with spring sliding underline */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
               <button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`relative px-3 py-2 text-sm font-medium transition-colors duration-300 ${
-                  activeSection === item.id
-                    ? 'text-cyan-400'
-                    : 'text-gray-300 hover:text-cyan-400'
+                type="button"
+                onClick={() => handleNav(item.id)}
+                className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  isActive ? 'text-sky-300' : 'text-slate-300/90 hover:text-white'
                 }`}
               >
                 {item.label}
-                {activeSection === item.id && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
+                {isActive && (
+                  <motion.span
+                    layoutId="active-nav-indicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-sky-300 to-purple-300 shadow-[0_0_8px_rgba(56,189,248,0.6)]"
+                  />
                 )}
               </button>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Mobile Menu Button */}
+        {/* Zone 3: Single primary action button */}
+        <div className="flex items-center gap-3 shrink-0">
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-gray-300 hover:text-cyan-400 transition-colors"
+            type="button"
+            onClick={() => handleNav('contact')}
+            className="hidden md:inline-flex items-center px-5 py-2 font-display text-sm font-semibold tracking-wide text-slate-950 bg-sky-300 hover:bg-white rounded-md transition-all duration-200 hover:shadow-[0_0_22px_rgba(56,189,248,0.5)] whitespace-nowrap shrink-0"
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            Contact
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            className="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-200 hover:text-sky-300 transition-colors"
+          >
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4 border-t border-gray-800">
-            <div className="flex flex-col space-y-2 pt-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`text-left px-3 py-2 text-sm font-medium transition-colors duration-300 ${
-                    activeSection === item.id
-                      ? 'text-cyan-400'
-                      : 'text-gray-300 hover:text-cyan-400'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-              
-            </div>
-          </nav>
-        )}
       </div>
+
+      {/* Smooth animated mobile drawer */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-purple-300/15 bg-[#0e0722]/95 backdrop-blur-xl px-5 py-4"
+          >
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNav(item.id)}
+                    className={`w-full text-left px-3 py-3 text-base font-medium rounded-md transition-colors min-h-[44px] ${
+                      isActive
+                        ? 'text-sky-300 bg-sky-400/10'
+                        : 'text-slate-200 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => handleNav('contact')}
+                className="mt-2 w-full px-4 py-3 font-display text-sm font-semibold text-slate-950 bg-sky-300 hover:bg-white rounded-md transition-colors min-h-[44px]"
+              >
+                Contact
+              </button>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
